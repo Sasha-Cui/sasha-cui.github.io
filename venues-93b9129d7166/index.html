@@ -27,6 +27,8 @@
 .shortcut{display:flex;flex-wrap:wrap;gap:6px 22px;background:#f7f4ee;color:#435a37;margin-top:10px}.shortcut a,.reviews a{background:#f7f4ee;color:#803310;font-weight:650;font-size:15px;text-underline-offset:3px}.reviews{font-size:15px;background:#f7f4ee;color:#435a37;margin:7px 0 0;max-width:75ch}
 
 #july-overview{color:#253128;background:#f7f4ee;margin-top:12px;font-size:16px}
+.dates .cost-choice{scroll-margin-top:20px}
+@media(max-width:720px){.dates .cost-choice{scroll-margin-top:132px}}
 #july-overview summary{cursor:pointer;color:#364e2c;background:#edf2e7;font-weight:700;border:1px solid #c8d1be;border-radius:6px;padding:9px 14px;width:fit-content}
 #july-overview summary span{font-weight:500;font-size:14px;color:#495942;background:#edf2e7;margin-left:12px}
 #july-overview p,.july-group,.july-group h3{background:#f7f4ee;color:#263629}
@@ -156,10 +158,14 @@ details.cost-choice[open]>summary{border-bottom:1px solid #d6dcce;margin:0}
               <strong>Whitby Castle ↗<small>Dates unknown · 80-adult Thursday minimum</small></strong>
               <span>Thursday evening<small>Published rates · minimum example · $15,040</small></span>
               <b>Minimum only<small>No 40-guest quote</small></b>
-              </a><a class="july-choice" href="#boston" data-jump="boston">
-              <strong>Boston Public Library ↗<small>Dates unknown · Tea Room or Bates Hall</small></strong>
-              <span>Option F · courtyard and Tea Room<small>Published site estimate · $14,000</small></span>
+              </a><a class="july-choice" href="#boston/option-f" data-jump="boston" data-plan="0">
+              <strong>Boston Public Library ↗<small>Dates unknown</small></strong>
+              <span>Option F · courtyard and Tea Room<small>2026 site estimate · $14,000</small></span>
               <b>$55,550–$85,800<small>Full-day plan for 40</small></b>
+              </a><a class="july-choice" href="#boston/option-a" data-jump="boston" data-plan="1">
+              <strong>Boston Public Library ↗<small>Dates unknown</small></strong>
+              <span>Option A · courtyard, Bates Hall and Abbey Room<small>2026 site estimate · $27,000</small></span>
+              <b>$69,850–$100,100<small>Full-day plan for 40</small></b>
               </a><a class="july-choice" href="#providence" data-jump="providence">
               <strong>Providence Public Library ↗<small>July weekends unconfirmed</small></strong>
               <span>Grand Hall, courtyard and Ship Room<small>No current rate</small></span>
@@ -476,7 +482,7 @@ details.cost-choice[open]>summary{border-bottom:1px solid #d6dcce;margin:0}
     <div class="venue-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Boston+Public+Library+McKim+Building%2C+700+Boylston+Street%2C+Boston%2C+MA" target="_blank" rel="noopener noreferrer">Google Maps ↗</a><a href="https://www.bpl.org/private-event-space-rental/" target="_blank" rel="noopener noreferrer">Official website ↗</a></div>
     <p class="venue-intro">Courtyard vows, marble stairs and a choice of Bates Hall or the smaller Courtyard Tea Room for dinner.</p></div></header><details class="dates" data-status="pending">
     <summary><strong>July 2027 · Dates unknown · Tea Room or Bates Hall</strong> <span> · Cost breakdown</span>
-    <span class="cost-brief">Option F · courtyard and Tea Room · Published site estimate · $14,000 · Full-day plan $55,550–$85,800 · 2 options</span></summary>
+    <span class="cost-brief">Full-day estimates for 40 · Option F $55,550–$85,800 · Option A $69,850–$100,100</span></summary>
     <p>No specific July dates have been confirmed. The published layouts start with guest arrival at 6:45 p.m. and a 7 p.m. courtyard ceremony. </p>
     <details class="cost-choice" open>
         <summary>Option F · courtyard and Tea Room<b>Full day · $55,550–$85,800</b></summary>
@@ -616,15 +622,29 @@ function filterPanel(panel,category){
 panels.forEach(p=>p.querySelectorAll('[data-scene]').forEach(btn=>btn.addEventListener('click',()=>filterPanel(p,btn.dataset.scene))));
 
 
+function showComparison(a){
+ const id=a.dataset.jump;
+ document.getElementById('july-overview').open=false;
+ activate(id,{scroll:true,hash:false});
+ if(location.hash!==a.hash)history.replaceState(null,'',a.hash);
+ const prices=panelFor(id).querySelector('.dates');
+ prices.open=true;
+ if(a.hasAttribute('data-plan')){
+  const choices=prices.querySelectorAll('.cost-choice');
+  const selected=choices[Number(a.dataset.plan)];
+  if(selected){
+   choices.forEach(c=>c.open=c===selected);
+   selected.querySelector('summary').focus({preventScroll:true});
+   selected.scrollIntoView({block:'start',behavior:'instant'});
+   return;
+  }
+ }
+ prices.querySelector('summary').focus({preventScroll:true});
+}
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
- const id=a.dataset.jump;
- document.getElementById('july-overview').open=false;
- activate(id,{scroll:true});
- const prices=panelFor(id).querySelector('.dates');
- prices.open=true;
- prices.querySelector('summary').focus({preventScroll:true});
+ showComparison(a);
 }));
 
 const roomButtons=[...document.querySelectorAll('[data-room]')];
@@ -669,5 +689,11 @@ document.querySelectorAll('.photo img').forEach(im=>im.addEventListener('error',
  im.hidden=true;btn.disabled=true;btn.querySelector('.expand').hidden=true;
  const message=document.createElement('p');message.className='image-error';message.textContent='Photo unavailable. Open the credited gallery below.';btn.append(message)
 }));
-function fromHash(){const id=location.hash.slice(1);activate(Object.hasOwn(DATA,id)?id:'ritzhmb',{hash:Object.hasOwn(DATA,id)})}addEventListener('hashchange',fromHash);fromHash();
+function fromHash(){
+ const plan=[...document.querySelectorAll('[data-plan]')].find(a=>a.hash===location.hash);
+ if(plan)return showComparison(plan);
+ const id=location.hash.slice(1);
+ activate(Object.hasOwn(DATA,id)?id:'ritzhmb',{hash:Object.hasOwn(DATA,id)});
+}
+addEventListener('hashchange',fromHash);fromHash();
 </script></body></html>
