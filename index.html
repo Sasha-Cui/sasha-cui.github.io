@@ -92,6 +92,32 @@
       line-height: 1.22;
     }
 
+    .education {
+      color: #000;
+      background: #fff;
+      margin: 0.8rem 0 1rem;
+    }
+
+    .education > p {
+      color: #000;
+      background: #fff;
+      margin: 0.45rem 0 0;
+      line-height: 1.35;
+    }
+
+    .education > .degree-detail {
+      color: #475569;
+      background: #fff;
+      font-size: 0.86em;
+      line-height: 1.4;
+      margin: 0.15rem 0;
+    }
+
+    .degree-detail em {
+      color: #475569;
+      background: #fff;
+    }
+
     .profile-main .keywords {
       color: var(--kelvin-blue);
       font-size: 1em;
@@ -208,22 +234,24 @@
       <div class="profile-header">
         <img src="assets/images/photo.jpg" alt="Portrait of Sasha Cui">
         <div class="profile-main">
-          <h1>Sasha Cui</h1><br>
+          <h1>Sasha Cui</h1>
+          <p style="color: #000; background: #fff; margin-top: 0.8rem;">I'm interested in Language Model Agents and Artificial Intelligence for Finance.</p>
+          <p class="keywords" style="background: #fff;">Keywords: Machine Learning, LLM and Agents, (Multi-)Agent Benchmarking, Financial Economics and Econometrics</p>
+          <div class="education">
           <p>
             Ph.D. <a href="https://statistics.yale.edu/people/alumni" target="_blank" rel="noopener noreferrer">Statistics and Data Science</a>, 2026,
             <a href="https://www.yale.edu/academics/graduate-professional-study" target="_blank" rel="noopener noreferrer">
               Yale University
             </a>
           </p>
-          <p style="color: #000; background: #fff;">Dissertation: <em style="color: #000; background: #fff;">Large Language Model Agents with Applications to Finance</em></p>
-          <p style="color: #000; background: #fff;">Committee: Bryan T. Kelly (adviser and chair), Tobias J. Moskowitz, Zhou Fan, and Harrison Huibin Zhou.</p><br>
+          <p class="degree-detail">(Dissertation: <em>Large Language Model Agents with Applications to Finance</em>; committee: Bryan T. Kelly (chair), Tobias J. Moskowitz, Zhou Fan, and Harrison Huibin Zhou.)</p>
 
           <p>
             A.B. Mathematics, 2023,
             <a href="https://mathematics.uchicago.edu/people/#professors" target="_blank" rel="noopener noreferrer">
               University of Chicago
             </a>
-          </p><br>
+          </p>
 
           <p>
             High School Diploma, 2018,
@@ -233,10 +261,9 @@
             <a href="https://www.hci.edu.sg/the-hc-advantage/distinguished-heritage/" target="_blank" rel="noopener noreferrer">
               Hwa Chong Institution, Singapore
             </a>
-          </p><br>
+          </p>
 
-          <p>I'm interested in Language Model Agents and Artificial Intelligence for Finance.</p><br>
-          <p class="keywords">Keywords: Machine Learning, LLM and Agents, (Multi-)Agent Benchmarking, Financial Economics and Econometrics</p><br>
+          </div>
 
           <a href="https://scholar.google.com/citations?hl=en&user=QoxaXtcAAAAJ" target="_blank" rel="noopener noreferrer">
           Google Scholar
